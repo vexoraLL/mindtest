@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1d">
+<title>MindTest — Desafie seu raciocínio</title>
+<style>
+:root{--bg:#0d0915;--panel:#171126;--panel2:#211735;--purple:#9b72f2;--purple2:#7650cf;--text:#f5f0ff;--muted:#b9aecb;--line:#38294e;--green:#70d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#281747 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{max-width:1080px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.35rem;font-weight:850;letter-spacing:.13em;color:#c4aaff}.logo span{color:white}
+.pill{border:1px solid #554078;border-radius:99px;padding:6px 12px;color:#d8c8ff;font-size:.78rem}
+main{max-width:900px;margin:32px auto 80px;padding:0 20px}
+.hero{text-align:center;padding:35px 0 25px}.eyebrow{color:#c1a5ff;text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.06;margin:14px 0;background:linear-gradient(100deg,#fff,#c8afff 65%,#9c7bea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+.card{background:linear-gradient(145deg,rgba(35,25,54,.96),rgba(19,14,30,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0005}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:1.15rem}.stat small{color:var(--muted)}
+button{border:0;border-radius:12px;padding:14px 20px;background:linear-gradient(100deg,var(--purple2),var(--purple));color:white;font-weight:750;font-size:1rem;cursor:pointer;transition:.18s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.secondary{background:#ffffff0b;border:1px solid #594476;color:#e8ddff}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.actions button{flex:1}
+.note{color:var(--muted);font-size:.85rem;margin-top:17px}
+.hidden{display:none!important}.progress-wrap{height:7px;background:#ffffff16;border-radius:9px;overflow:hidden;margin:12px 0 24px}.progress{height:100%;width:0;background:linear-gradient(90deg,#7950cf,#c5a5ff);transition:width .25s}
+.question-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}.question{font-size:1.35rem;line-height:1.35;margin:12px 0 22px}
+.options{display:grid;gap:10px}.option{width:100%;text-align:left;background:#ffffff08;border:1px solid #49365f;color:var(--text);font-weight:550}.option.selected{border-color:#b99aff;background:#8b63d82b}
+.result-score{font-size:3.3rem;font-weight:850;color:#c7aaff;line-height:1.1}.locked{margin-top:22px;padding:20px;border-radius:16px;background:#120d1e;border:1px dashed #70569b}
+.price{font-size:2rem;font-weight:850;color:#d0baff}.warning{font-size:.85rem;color:#c9bdd8;background:#ffffff08;border-radius:12px;padding:12px}
+footer{max-width:900px;margin:0 auto 35px;padding:0 20px;color:#9588a8;font-size:.78rem;text-align:center}
+a{color:#c7aaff}
+@media(max-width:600px){header{padding:18px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.hero{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MIND<span>TEST</span></div><div class="pill">DESAFIO DE RACIOCÍNIO</div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">Conheça seu jeito de pensar</div><h1>Desafie seu raciocínio.</h1><p class="lead">Responda a desafios de lógica, padrões e pensamento analítico. Ao final, veja uma prévia do seu desempenho e conheça o relatório completo.</p></div>
+ <div class="card">
+  <div class="grid"><div class="stat"><b>20</b><small>perguntas</small></div><div class="stat"><b>8–12 min</b><small>tempo estimado</small></div><div class="stat"><b>Gratuito</b><small>para responder</small></div></div>
+  <button id="start" style="width:100%">Começar teste <span aria-hidden="true">→</span></button>
+  <p class="note">Este é um teste recreativo de raciocínio, não uma avaliação psicológica nem uma medição clínica de QI.</p>
+ </div>
+</section>
+<section id="quiz" class="card hidden">
+ <div class="question-top"><span id="counter">Pergunta 1 de 20</span><span id="category">Lógica</span></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <h2 class="question" id="prompt"></h2><div class="options" id="options"></div>
+ <div class="actions"><button class="secondary" id="back">Voltar</button><button id="next" disabled>Próxima pergunta</button></div>
+</section>
+<section id="result" class="card hidden">
+ <div class="eyebrow">Sua prévia está pronta</div><h2>Você concluiu o desafio.</h2>
+ <div class="result-score" id="score">—</div><p id="summary" class="lead" style="text-align:left;margin:12px 0"></p>
+ <div class="locked"><div class="eyebrow">Relatório completo</div><h3>Veja sua análise detalhada</h3><p class="note">O relatório pago poderá incluir explicações das respostas e desempenho por categoria, quando a integração estiver ativa.</p><div class="price">R$ 4,90</div><button id="pay" style="width:100%;margin-top:12px">Continuar para pagamento</button><p class="note">A compra só deve ser habilitada depois que o pagamento e a entrega do relatório estiverem integrados e testados.</p></div>
+ <div class="actions"><button class="secondary" id="restart">Refazer teste</button></div>
+</section>
+<section id="payment" class="card hidden">
+ <div class="eyebrow">Etapa de pagamento</div><h2>Pagamento Pix</h2>
+ <p>O valor configurado para o relatório é <b>R$ 4,90</b>.</p>
+ <div class="warning"><b>Integração ainda não configurada.</b><br>Este protótipo não gera QR Code Pix, não recebe pagamentos e não envia e-mails. Para ativar pagamentos reais, será necessário contratar e configurar um provedor de pagamentos com confirmação automática no servidor.</div>
+ <div class="actions"><button class="secondary" id="paymentBack">Voltar ao resultado</button></div>
+</section>
+</main>
+<footer>© 2026 MindTest. Teste recreativo de raciocínio. Não substitui avaliação psicológica profissional. <br>Consulte a política de privacidade e os termos antes de publicar o site.</footer>
+<script>
+const questions=[
+{c:"Sequências",q:"Qual número completa a sequência: 2, 4, 8, 16, ...?",o:["18","24","32","36"],a:2},
+{c:"Lógica",q:"Todos os Neris são azuis. Alguns objetos azuis são redondos. O que podemos concluir?",o:["Todos os Neris são redondos","Alguns Neris são redondos","Nenhuma conclusão sobre Neris serem redondos","Nenhum Neri é azul"],a:2},
+{c:"Padrões",q:"Qual símbolo vem a seguir? ▲ ■ ▲ ■ ▲ ...",o:["▲","■","●","◆"],a:1},
+{c:"Matemática",q:"Se 5 máquinas fazem 5 peças em 5 minutos, quanto tempo 100 máquinas levam para fazer 100 peças?",o:["5 minutos","20 minutos","100 minutos","500 minutos"],a:0},
+{c:"Categorias",q:"Qual item não pertence ao grupo?",o:["Triângulo","Quadrado","Círculo","Cubo"],a:3},
+{c:"Sequências",q:"Qual número vem a seguir: 1, 1, 2, 3, 5, 8, ...?",o:["10","11","13","15"],a:2},
+{c:"Lógica",q:"Ana é mais alta que Bia. Bia é mais alta que Caio. Quem é o mais baixo?",o:["Ana","Bia","Caio","Não é possível saber"],a:2},
+{c:"Padrões",q:"Complete: AZ, BY, CX, ...",o:["DW","DV","EW","DX"],a:0},
+{c:"Matemática",q:"Um produto custa R$ 80 e recebe desconto de 25%. Qual o novo preço?",o:["R$ 55","R$ 60","R$ 65","R$ 70"],a:1},
+{c:"Categorias",q:"Qual palavra é diferente das demais?",o:["Maçã","Banana","Cenoura","Uva"],a:2},
+{c:"Sequências",q:"Qual número completa:  все".replace(" все",""),o:[""],a:0},
+{c:"Lógica",q:"Se ontem foi segunda-feira, que dia será depois de amanhã?",o:["Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],a:1},
+{c:"Padrões",q:"Qual número falta: 3, 6, 12, 24, ...?",o:["30","36","42","48"],a:3},
+{c:"Matemática",q:"Metade de  \u00bd de 80 é:",o:["10","20","30","40"],a:1},
+{c:"Categorias",q:"Qual par tem a mesma relação que livro está para leitura?",o:["Garfo : comer","Carro : estrada","Chuva : nuvem","Lápis : papel"],a:0},
+{c:"Lógica",q:"Um relógio adianta 5 minutos por hora. Quanto adianta em 4 horas?",o:["10 minutos","15 minutos","20 minutos","25 minutos"],a:2},
+{c:"Sequências",q:"Qual número vem a seguir: 100, 90, 81, 73, ...?",o:["64","66","65","67"],a:2},
+{c:"Padrões",q:"Se ▲ vale 3 e ■ vale 5, quanto vale ▲ + ■ × 2?",o:["13","16","18","21"],a:0},
+{c:"Matemática",q:"Uma sala tem 4 fileiras com 6 cadeiras em cada. Quantas cadeiras há?",o:["10","20","24","28"],a:2},
+{c:"Lógica",q:"João chegou antes de Lia, e Lia chegou antes de Rui. Quem chegou por último?",o:["João","Lia","Rui","Não é possível saber"],a:2}
+];
+// Corrige a questão 11 como sequência numérica simples.
+questions[10]={c:"Sequências",q:"Qual número completa a sequência: 4, 7, 10, 13, ...?",o:["14","15","16","17"],a:2};
+let index=0,answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result","payment"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function render(){
+ const q=questions[index];$("counter").textContent=`Pergunta ${index+1} de ${questions.length}`;$("category").textContent=q.c;$("prompt").textContent=q.q;$("progress").style.width=`${index/questions.length*100}%`;
+ $("options").innerHTML="";
+ q.o.forEach((v,i)=>{const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+") "+v;b.onclick=()=>{answers[index]=i;render()};$("options").appendChild(b)});
+ $("back").disabled=index===0;$("next").disabled=answers[index]===null;$("next").textContent=index===questions.length-1?"Ver resultado":"Próxima pergunta";
+}
+$("start").onclick=()=>{index=0;show("quiz");render()};
+$("back").onclick=()=>{if(index>0){index--;render()}};
+$("next").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;render()}else finish()};
+function finish(){const correct=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0);$("score").textContent=`${correct} / ${questions.length}`;$("summary").textContent=`Você acertou ${correct} de ${questions.length} questões neste desafio. Esta pontuação representa apenas seu desempenho neste questionário recreativo; não equivale a um resultado de QI validado.`;show("result")}
+$("pay").onclick=()=>show("payment");$("paymentBack").onclick=()=>show("result");$("restart").onclick=()=>{answers=Array(questions.length).fill(null);index=0;show("quiz");render()};
+</script>
+</body></html>
